@@ -300,8 +300,9 @@ document.addEventListener("keydown", function (evento) {
   }
 });
 
-// Si la pantalla se agranda a tamaño computadora, el menú vuelve a la normalidad
-window.matchMedia("(min-width: 720px)").addEventListener("change", function (cambio) {
+// Si la pantalla se agranda a tamaño computadora (más de 900 px), el menú vuelve a la normalidad.
+// Este número tiene que coincidir con el de styles.css (sección 4b).
+window.matchMedia("(min-width: 901px)").addEventListener("change", function (cambio) {
   if (cambio.matches) {
     cerrarMenu();
   }

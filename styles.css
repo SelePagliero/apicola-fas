@@ -242,10 +242,11 @@ a {
   display: none;
 }
 
-/* ---------- 4b. Menú del celular (pantallas de menos de 720 px) ---------- */
+/* ---------- 4b. Menú del celular y la tablet (pantallas de hasta 900 px) ---------- */
 /* El menú se reemplaza por un botón hamburguesa que lo despliega hacia abajo.
-   En la computadora no cambia nada: estas reglas no se aplican ahí. */
-@media (max-width: 719.98px) {
+   En la computadora (más de 900 px) no cambia nada: estas reglas no se aplican ahí.
+   Si cambiás este número, cambiá también el de script.js (sección "Menú hamburguesa"). */
+@media (max-width: 900px) {
   /* Logo y nombre a la izquierda, botón a la derecha */
   .encabezado__fila {
     flex-direction: row;
