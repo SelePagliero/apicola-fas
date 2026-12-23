@@ -237,6 +237,136 @@ a {
   background: var(--miel-clara);
 }
 
+/* Botón hamburguesa: escondido en la computadora (se muestra en el celular, ver abajo) */
+.menu-boton {
+  display: none;
+}
+
+/* ---------- 4b. Menú del celular (pantallas de menos de 720 px) ---------- */
+/* El menú se reemplaza por un botón hamburguesa que lo despliega hacia abajo.
+   En la computadora no cambia nada: estas reglas no se aplican ahí. */
+@media (max-width: 719.98px) {
+  /* Logo y nombre a la izquierda, botón a la derecha */
+  .encabezado__fila {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .logo {
+    min-width: 0;            /* permite que el nombre se acomode sin empujar al botón */
+  }
+
+  .logo__texto {
+    flex-wrap: wrap;         /* si no entra en una línea, "FAS" pasa abajo */
+    row-gap: 0;
+    line-height: 1.15;
+  }
+
+  /* Botón de 48 x 48 px: fácil de tocar */
+  .menu-boton {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var(--verde);
+    border-radius: 12px;
+    background: var(--blanco);
+    color: var(--gris);
+    cursor: pointer;
+  }
+
+  .menu-boton:focus-visible {
+    outline: 3px solid var(--verde-oscuro);
+    outline-offset: 2px;
+  }
+
+  /* Ícono de tres rayitas: la del medio es el span y las otras dos, ::before y ::after */
+  .menu-boton__icono,
+  .menu-boton__icono::before,
+  .menu-boton__icono::after {
+    display: block;
+    width: 24px;
+    height: 3px;
+    border-radius: 3px;
+    background: currentColor;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .menu-boton__icono {
+    position: relative;
+  }
+
+  .menu-boton__icono::before,
+  .menu-boton__icono::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-boton__icono::before {
+    top: -8px;
+  }
+
+  .menu-boton__icono::after {
+    top: 8px;
+  }
+
+  /* Menú abierto: las rayitas forman una X */
+  .menu-boton[aria-expanded="true"] .menu-boton__icono {
+    background: transparent;
+  }
+
+  .menu-boton[aria-expanded="true"] .menu-boton__icono::before {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .menu-boton[aria-expanded="true"] .menu-boton__icono::after {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* Lista desplegable: cerrada no se ve (ni se puede llegar con el teclado) */
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;               /* justo debajo del encabezado */
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 0 10px;
+    background: var(--blanco);
+    border-bottom: 4px solid var(--verde);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .menu.menu--abierto {
+    display: flex;
+  }
+
+  /* Opciones grandes, fáciles de tocar */
+  .menu a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 22px;
+    border-radius: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .menu a + a {
+    border-top: 1px solid #EEE8E9;
+  }
+
+  /* Con el menú abierto se esconde el botón flotante de WhatsApp, para que no tape las opciones */
+  body.menu-abierto .whatsapp-flotante {
+    display: none;
+  }
+}
+
 /* ---------- 5. Inicio ---------- */
 .inicio {
   /* Fondo color miel con dibujo de panal */

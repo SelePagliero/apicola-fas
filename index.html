@@ -33,7 +33,13 @@
         </span>
       </a>
 
-      <nav class="menu" aria-label="Menú principal">
+      <!-- Botón hamburguesa: solo se ve en el celular. Abre y cierra el menú (lo maneja script.js) -->
+      <button type="button" class="menu-boton" id="menu-boton"
+              aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-boton__icono" aria-hidden="true"></span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menú principal">
         <a href="#trabajo">Así trabajamos</a>
         <a href="#productos">Productos</a>
         <a href="#entregas">Entregas</a>

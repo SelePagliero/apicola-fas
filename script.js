@@ -245,6 +245,66 @@ medirEncabezado();
 window.addEventListener("resize", medirEncabezado);
 window.addEventListener("load", medirEncabezado); // por si la letra cambia el tamaño al cargar
 
+/* Menú hamburguesa del celular.
+   Se abre y se cierra con el botón; también se cierra al elegir una opción,
+   al tocar afuera del menú o con la tecla Escape. */
+const menuBoton = document.getElementById("menu-boton");
+const menu = document.getElementById("menu-principal");
+
+function abrirMenu() {
+  menu.classList.add("menu--abierto");
+  document.body.classList.add("menu-abierto"); // esconde el botón flotante de WhatsApp
+  menuBoton.setAttribute("aria-expanded", "true");
+  menuBoton.setAttribute("aria-label", "Cerrar menú");
+}
+
+function cerrarMenu() {
+  menu.classList.remove("menu--abierto");
+  document.body.classList.remove("menu-abierto");
+  menuBoton.setAttribute("aria-expanded", "false");
+  menuBoton.setAttribute("aria-label", "Abrir menú");
+}
+
+function menuEstaAbierto() {
+  return menuBoton.getAttribute("aria-expanded") === "true";
+}
+
+// Botón hamburguesa (con el teclado funciona con Enter o Espacio, por ser un botón)
+menuBoton.addEventListener("click", function () {
+  if (menuEstaAbierto()) {
+    cerrarMenu();
+  } else {
+    abrirMenu();
+  }
+});
+
+// Al elegir una opción se cierra el menú y la página baja a esa sección
+menu.querySelectorAll("a").forEach(function (opcion) {
+  opcion.addEventListener("click", cerrarMenu);
+});
+
+// Tocar afuera del menú y del botón lo cierra
+document.addEventListener("click", function (evento) {
+  if (menuEstaAbierto() && !menu.contains(evento.target) && !menuBoton.contains(evento.target)) {
+    cerrarMenu();
+  }
+});
+
+// La tecla Escape lo cierra y devuelve el foco al botón
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape" && menuEstaAbierto()) {
+    cerrarMenu();
+    menuBoton.focus();
+  }
+});
+
+// Si la pantalla se agranda a tamaño computadora, el menú vuelve a la normalidad
+window.matchMedia("(min-width: 720px)").addEventListener("change", function (cambio) {
+  if (cambio.matches) {
+    cerrarMenu();
+  }
+});
+
 
 /* ---------- 8. AÑO DEL PIE ---------- */
 document.getElementById("anio").textContent = new Date().getFullYear();
