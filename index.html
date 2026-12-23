@@ -7,6 +7,22 @@
   <meta name="description" content="Miel de nuestras colmenas en San Vicente, Santa Fe. Frasco de ½ kg. Pedila por WhatsApp.">
   <meta name="theme-color" content="#F1BC3E">
 
+  <!-- Vista previa al compartir el link (WhatsApp, Facebook, Instagram).
+       Acá las direcciones tienen que ser completas, con https:// -->
+  <link rel="canonical" href="https://selepagliero.github.io/apicola-fas/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Establecimiento Apícola FAS">
+  <meta property="og:url" content="https://selepagliero.github.io/apicola-fas/">
+  <meta property="og:title" content="Establecimiento Apícola FAS · Miel de nuestras colmenas">
+  <meta property="og:description" content="Miel de nuestras colmenas en San Vicente, Santa Fe. Frasco de ½ kg. Pedila por WhatsApp.">
+  <meta property="og:image" content="https://selepagliero.github.io/apicola-fas/logo-web.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="400">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt" content="Logo de Establecimiento Apícola FAS, Ariel Pagliero y familia">
+  <meta name="twitter:card" content="summary">
+
   <!-- Íconos de la pestaña y del celular (recortes del centro del logo) -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -207,9 +223,9 @@
           </a>
 
           <!-- Instagram (botón secundario). Mientras INSTAGRAM_USUARIO esté vacío en script.js,
-               se muestra sin link y con "Instagram: próximamente". Al completar el usuario,
-               script.js le pone el link y el texto definitivo. -->
-          <a class="boton boton--instagram js-instagram" aria-disabled="true">
+               queda oculto (atributo hidden). Al completar el usuario, script.js lo muestra
+               con el link y el texto "Seguinos en Instagram". -->
+          <a class="boton boton--instagram js-instagram" aria-disabled="true" hidden>
             <svg class="icono-ig" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5"/>
               <circle cx="12" cy="12" r="4"/>
@@ -227,8 +243,8 @@
   <footer class="pie">
     <div class="contenedor">
       <p><strong>Establecimiento Apícola FAS</strong> · San Vicente, Santa Fe, Argentina</p>
-      <!-- Ícono chico de Instagram: funciona igual que el botón de Contacto -->
-      <a class="pie__instagram js-instagram" aria-disabled="true" aria-label="Instagram: próximamente" title="Instagram: próximamente">
+      <!-- Ícono chico de Instagram: funciona igual que el botón de Contacto (oculto hasta cargar el usuario) -->
+      <a class="pie__instagram js-instagram" aria-disabled="true" aria-label="Instagram: próximamente" title="Instagram: próximamente" hidden>
         <svg class="icono-ig" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5"/>
           <circle cx="12" cy="12" r="4"/>

@@ -16,7 +16,7 @@ const WHATSAPP_MENSAJE = "¡Hola! Vi la página de Establecimiento Apícola FAS 
 
 /* Usuario de Instagram — PENDIENTE
    Escribilo sin el @, por ejemplo "apicolafas".
-   Mientras esté vacío, el botón dice "Instagram: próximamente" y no tiene link. */
+   Mientras esté vacío, el botón de Instagram y el ícono del pie no se muestran. */
 const INSTAGRAM_USUARIO = "";
 
 
@@ -42,10 +42,12 @@ document.querySelectorAll(".js-whatsapp").forEach(function (enlace) {
 
 /* ---------- 3. BOTÓN DE INSTAGRAM ---------- */
 /* Vale para el botón de Contacto y para el ícono del pie (clase "js-instagram").
-   Con el usuario cargado: link a Instagram en una pestaña nueva y texto "Seguinos en Instagram".
-   Sin usuario: quedan sin link, con el texto "Instagram: próximamente" (así está en index.html). */
+   Con el usuario cargado: se muestran, con link a Instagram en una pestaña nueva
+   y el texto "Seguinos en Instagram".
+   Sin usuario: quedan ocultos (atributo hidden en index.html). */
 if (INSTAGRAM_USUARIO !== "") {
   document.querySelectorAll(".js-instagram").forEach(function (enlace) {
+    enlace.hidden = false;
     enlace.href = "https://www.instagram.com/" + INSTAGRAM_USUARIO + "/";
     enlace.target = "_blank";
     enlace.rel = "noopener";
