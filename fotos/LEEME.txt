@@ -1,0 +1,25 @@
+CARPETA DE FOTOS
+
+Fotos que usa la página (versiones livianas, en formato .jpg):
+
+  foto-1.jpg  -> revisando una colmena          (vertical)
+  foto-2.jpg  -> cuadros de una colmena abierta (vertical)
+  foto-3.jpg  -> frascos de miel                (vertical; también va en Productos)
+  foto-4.jpg  -> abejas sobre el panal          (horizontal; también es la portada del video)
+  foto-6.jpg  -> junto a las colmenas           (vertical)
+  foto-8.jpg  -> tambores de miel               (vertical)
+
+  video-reina.mp4 -> video "¿Encontrás a la reina?"
+
+No hay foto-5 ni foto-7: la página no las usa.
+
+Para cambiar una foto, reemplazá el archivo con el mismo nombre.
+Si una foto no está, la página muestra un espacio de reserva en su lugar.
+Conviene que no pesen más de 150 KB cada una (unos 800 píxeles del lado
+más largo), así la página carga rápido en el celular.
+
+La carpeta "originales" guarda las fotos tal como llegaron, sin achicar.
+La página no las usa.
+
+Logo: logo.png (en la carpeta principal) es el logo original completo.
+La página usa logo-web.png, una copia más chica del mismo logo.

@@ -1,0 +1,775 @@
+/* =========================================================
+   Establecimiento Apícola FAS — estilos
+   Pensado primero para el celular; en pantallas grandes
+   se acomoda con las reglas @media del final.
+   ========================================================= */
+
+/* ---------- 1. Colores y medidas (cambialos acá y se aplican en toda la página) ---------- */
+/* Colores tomados del logo: amarillo, miel de los panales, verde de los pinos y gris oscuro de las letras */
+:root {
+  --amarillo: #FFF212;      /* amarillo del aro del logo (solo para detalles) */
+  --miel: #F1BC3E;          /* miel de los panales: fondo del inicio */
+  --miel-clara: #FFF5D6;    /* fondos suaves */
+  --verde: #00A859;         /* verde de los pinos (bordes y detalles) */
+  --verde-oscuro: #00753E;  /* verde para botones y títulos: se lee bien con letra blanca */
+  --gris: #373435;          /* gris oscuro de las letras del logo: color del texto */
+  --gris-muy-oscuro: #262425;
+  --blanco: #FFFFFF;
+  --crema: #FFFCF3;         /* fondo general, un blanco cálido */
+  --texto: var(--gris);
+
+  --radio: 18px;            /* esquinas redondeadas */
+  --sombra: 0 6px 20px rgba(55, 52, 53, 0.12);
+  --ancho-max: 1080px;
+}
+
+/* ---------- 2. Base ---------- */
+/* Lo que tiene el atributo "hidden" (por ejemplo, el botón de Instagram) no se muestra */
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Para que el encabezado fijo no tape los títulos al tocar el menú.
+     script.js mide la altura real del encabezado y la guarda en --alto-encabezado. */
+  scroll-padding-top: calc(var(--alto-encabezado, 140px) + 16px);
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.2rem;        /* letra grande y fácil de leer */
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--crema);
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 2.1rem;
+  color: var(--verde-oscuro);
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--verde-oscuro);
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/* ---------- 3. Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 56px;          /* fácil de tocar con el dedo */
+  padding: 0.7em 1.5em;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: var(--sombra);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.boton--whatsapp,
+.boton--verde {
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+/* Botón secundario de Instagram: solo borde, para que WhatsApp siga siendo el principal */
+.boton--instagram {
+  background: transparent;
+  color: var(--blanco);
+  border: 2px solid var(--blanco);
+  box-shadow: none;
+}
+
+.boton--instagram:hover,
+.boton--instagram:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Mientras no hay usuario de Instagram: borde punteado y sin efecto al pasar el mouse */
+.boton--instagram[aria-disabled="true"] {
+  border-style: dashed;
+  opacity: 0.8;
+  cursor: default;
+}
+
+.boton--instagram[aria-disabled="true"]:hover {
+  transform: none;
+  background: transparent;
+}
+
+/* Ícono de Instagram (dibujado en SVG dentro del HTML) */
+.icono-ig {
+  width: 1.4em;
+  height: 1.4em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.icono-ig__punto {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Ícono de mensaje (dibujado con CSS, sin archivos aparte) */
+.icono-wa {
+  width: 1.4em;
+  height: 1.4em;
+  flex-shrink: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.5 2 2 6 2 11c0 2.4 1 4.6 2.7 6.2L4 22l4.9-1.6c1 .4 2 .6 3.1.6 5.5 0 10-4 10-9s-4.5-9-10-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.5 2 2 6 2 11c0 2.4 1 4.6 2.7 6.2L4 22l4.9-1.6c1 .4 2 .6 3.1.6 5.5 0 10-4 10-9s-4.5-9-10-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---------- 4. Encabezado ---------- */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blanco);
+  border-bottom: 4px solid var(--verde);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.encabezado__fila {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 8px;
+  padding-bottom: 6px;
+}
+
+/* Logo chico con el nombre al lado */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--gris);
+}
+
+.logo__img {
+  width: 52px;
+  height: 52px;
+}
+
+.logo__texto {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+}
+
+.logo__chico {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.logo__grande {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--verde-oscuro);
+  letter-spacing: 0.05em;
+}
+
+/* Menú: en el celular baja a dos renglones si no entra */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 4px;
+}
+
+.menu a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--texto);
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+  background: var(--miel-clara);
+}
+
+/* ---------- 5. Inicio ---------- */
+.inicio {
+  /* Fondo color miel con dibujo de panal */
+  background-color: var(--miel);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23fff' stroke-opacity='.28' stroke-width='2'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23fff' stroke-opacity='.18' stroke-width='2'/%3E%3C/svg%3E");
+  text-align: center;
+  padding: 40px 0 64px;
+}
+
+/* Logo grande del inicio */
+.inicio__logo {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 6px 14px rgba(55, 52, 53, 0.25));
+}
+
+.inicio__lugar {
+  display: inline-block;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 4px 16px;
+  border-radius: 999px;
+  margin-bottom: 1em;
+}
+
+.inicio h1 {
+  font-size: 2.8rem;
+  color: var(--gris);
+  margin-bottom: 0.3em;
+}
+
+.inicio__familia {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.8em;
+}
+
+.inicio__frase {
+  font-size: 1.3rem;
+  max-width: 32em;
+  margin: 0 auto 1.6em;
+}
+
+/* ---------- 6. Secciones generales ---------- */
+.seccion {
+  padding: 64px 0;
+}
+
+.seccion--miel {
+  background: var(--miel-clara);
+}
+
+.seccion--suave {
+  background: var(--blanco);
+}
+
+.seccion--oscura {
+  background: var(--gris);
+  color: var(--blanco);
+}
+
+.seccion--oscura h2 {
+  color: var(--amarillo);
+}
+
+.seccion__intro {
+  font-size: 1.25rem;
+}
+
+/* ---------- 7. Así trabajamos ---------- */
+.pasos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.paso {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  border-left: 8px solid var(--miel);
+  padding: 24px;
+  box-shadow: var(--sombra);
+}
+
+.paso__numero {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.paso p {
+  margin: 0;
+}
+
+/* ---------- 8. Productos ---------- */
+/* Tarjeta del producto: en el celular, foto arriba y datos abajo */
+.producto {
+  max-width: 460px;
+  margin: 24px auto 0;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  overflow: hidden;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+/* Foto de los frascos: se muestra entera, sin deformar */
+.producto__foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.producto__datos {
+  padding: 24px 24px 28px;
+}
+
+.producto__datos h3 {
+  margin-bottom: 0.2em;
+}
+
+.producto__tamano {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--verde-oscuro);
+}
+
+/* ---------- 9. Dónde entregamos ---------- */
+.localidades {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.localidades li {
+  background: var(--blanco);
+  border: 3px solid var(--verde);
+  color: var(--gris);
+  font-weight: 800;
+  padding: 8px 20px;
+  border-radius: 999px;
+}
+
+.entregas__otro {
+  font-size: 1.25rem;
+  background: var(--miel-clara);
+  border-radius: var(--radio);
+  padding: 18px 22px;
+}
+
+.entregas__otro a {
+  font-weight: 800;
+}
+
+/* ---------- 10. Fotos ---------- */
+/* Carrusel que se desliza de costado. Todas las diapositivas tienen la misma altura
+   (--alto-galeria) y el ancho que les corresponde, así ninguna se deforma.
+   En el celular, la siguiente foto asoma por la derecha. */
+.galeria__ayuda {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: -0.6em;
+}
+
+.galeria-marco {
+  --alto-galeria: 380px;     /* altura de fotos y video en el celular */
+  position: relative;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+}
+
+.galeria {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 22px;
+  padding: 4px 22px;
+  scrollbar-width: none;     /* sin barra de desplazamiento: para eso están los puntitos */
+  -webkit-overflow-scrolling: touch;
+}
+
+.galeria::-webkit-scrollbar {
+  display: none;
+}
+
+.galeria:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+
+/* Cada diapositiva (foto o video) */
+.diapo {
+  position: relative;
+  flex: 0 0 auto;
+  height: var(--alto-galeria);
+  scroll-snap-align: start;
+  border-radius: var(--radio);
+  overflow: hidden;
+  background: var(--miel-clara);
+}
+
+/* Fotos verticales: alto fijo y ancho proporcional (3 x 4), sin deformar ni recortar */
+.diapo img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* Espacio de reserva: se ve solo si falta el archivo de la foto */
+.diapo.sin-foto img {
+  visibility: hidden;
+}
+
+.diapo.sin-foto::before {
+  content: "Falta la foto";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--gris);
+  border: 3px dashed var(--miel);
+  border-radius: var(--radio);
+}
+
+/* Flechas: solo en pantallas grandes (en el celular se desliza con el dedo) */
+.galeria__flecha {
+  display: none;
+}
+
+/* Puntitos que marcan en qué foto estás */
+.galeria__puntos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 14px;
+}
+
+.galeria__punto {
+  width: 32px;               /* área grande para tocar con el dedo */
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.galeria__punto::before {    /* el puntito que se ve */
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #CFCACB;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.galeria__punto[aria-current="true"]::before {
+  width: 28px;
+  background: var(--verde-oscuro);
+}
+
+.galeria__punto:focus-visible {
+  outline: 3px solid var(--verde);
+  border-radius: 999px;
+}
+
+/* ---------- 11. Video (dentro del carrusel) ---------- */
+/* Tiene la misma altura que las fotos. Si no entra a lo ancho (celular),
+   se achica y quedan bandas oscuras arriba y abajo: así se ve entero, sin recortar. */
+.diapo--video {
+  width: min(calc(var(--alto-galeria) * 848 / 478), calc(100vw - 80px));
+  display: grid;
+  place-items: center;
+  background: var(--gris-muy-oscuro);
+}
+
+.diapo--video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: 848 / 478;
+}
+
+/* Sin control de volumen (el video no tiene sonido). Quedan el botón de
+   reproducir y pausar y la barra de avance. Funciona en Chrome, Edge y Safari. */
+.diapo--video video::-webkit-media-controls-mute-button,
+.diapo--video video::-webkit-media-controls-volume-slider,
+.diapo--video video::-webkit-media-controls-volume-control-container {
+  display: none !important;
+}
+
+/* Pregunta sobre la portada del video (se esconde mientras se reproduce) */
+.video__pregunta {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  margin: 0;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--blanco);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+/* Botón grande de reproducir, encima de la portada */
+.video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 84px;
+  height: 84px;
+  transform: translate(-50%, -50%);
+  border: 4px solid var(--blanco);
+  border-radius: 50%;
+  background: var(--verde-oscuro);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.video__play::before { /* triángulo de "play" */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 16px 0 16px 26px;
+  border-color: transparent transparent transparent var(--blanco);
+}
+
+.video__play[hidden] {
+  display: none;
+}
+
+/* ---------- 12. Contacto ---------- */
+.contacto {
+  text-align: center;
+}
+
+.contacto p {
+  font-size: 1.25rem;
+}
+
+.contacto__botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- 13. Pie ---------- */
+.pie {
+  background: var(--gris-muy-oscuro);
+  color: var(--blanco);
+  text-align: center;
+  padding: 28px 0 100px; /* espacio abajo para el botón flotante */
+  font-size: 1rem;
+}
+
+.pie p {
+  margin: 0 0 4px;
+}
+
+.pie__chico {
+  opacity: 0.8;
+}
+
+/* Ícono chico de Instagram en el pie */
+.pie__instagram {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 8px 0;
+  border: 2px solid var(--blanco);
+  border-radius: 50%;
+  color: var(--blanco);
+  font-size: 1.1rem;
+}
+
+.pie__instagram[aria-disabled="true"] {
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+/* ---------- 14. Botón flotante de WhatsApp ---------- */
+.whatsapp-flotante {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+  font-size: 1.4rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- 15. Pantallas más grandes (tablet y computadora) ---------- */
+@media (min-width: 720px) {
+  body {
+    font-size: 1.25rem;
+  }
+
+  .encabezado__fila {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .menu {
+    justify-content: flex-end;
+  }
+
+  .inicio {
+    padding: 56px 0 100px;
+  }
+
+  .inicio__logo {
+    width: 260px;
+    height: 260px;
+  }
+
+  .inicio h1 {
+    font-size: 4rem;
+  }
+
+  h2 {
+    font-size: 2.6rem;
+  }
+
+  .seccion {
+    padding: 90px 0;
+  }
+
+  .pasos {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  /* En pantalla grande: foto a la izquierda y datos a la derecha */
+  .producto {
+    display: flex;
+    align-items: center;
+    max-width: 640px;
+    margin: 24px 0 0;
+    text-align: left;
+  }
+
+  .producto__foto {
+    width: 260px;
+    flex-shrink: 0;
+  }
+
+  .producto__datos {
+    padding: 36px 40px;
+  }
+
+  .galeria__ayuda {
+    display: none;
+  }
+
+  .galeria-marco {
+    --alto-galeria: 420px;   /* altura de fotos y video en pantalla grande */
+  }
+
+  .galeria__flecha {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: calc(4px + var(--alto-galeria) / 2);   /* a media altura de las fotos */
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blanco);
+    color: var(--gris);
+    font-size: 2rem;
+    line-height: 1;
+    box-shadow: var(--sombra);
+    cursor: pointer;
+  }
+
+  .galeria__flecha--izq {
+    left: 6px;
+  }
+
+  .galeria__flecha--der {
+    right: 6px;
+  }
+
+  .contacto__botones {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* Para quien prefiere menos movimiento en pantalla */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .boton {
+    transition: none;
+  }
+}

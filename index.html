@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Establecimiento Apícola FAS · Miel de San Vicente, Santa Fe</title>
+  <meta name="description" content="Miel de nuestras colmenas en San Vicente, Santa Fe. Frasco de ½ kg. Pedila por WhatsApp.">
+  <meta name="theme-color" content="#F1BC3E">
+
+  <!-- Íconos de la pestaña y del celular (recortes del centro del logo) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Tipografía (si no hay internet, se usa la letra del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <!-- Logo chico + nombre. logo-web.png es una versión liviana de logo.png -->
+      <a href="#inicio" class="logo">
+        <img src="logo-web.png" alt="" class="logo__img" width="52" height="52">
+        <span class="logo__texto">
+          <span class="logo__chico">Establecimiento Apícola</span>
+          <span class="logo__grande">FAS</span>
+        </span>
+      </a>
+
+      <nav class="menu" aria-label="Menú principal">
+        <a href="#trabajo">Así trabajamos</a>
+        <a href="#productos">Productos</a>
+        <a href="#entregas">Entregas</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== 1. INICIO ===================== -->
+    <section id="inicio" class="inicio">
+      <div class="contenedor inicio__contenido">
+        <img src="logo-web.png" alt="Logo de Establecimiento Apícola FAS, Ariel Pagliero y familia" class="inicio__logo" width="400" height="400">
+        <p class="inicio__lugar">San Vicente · Santa Fe</p>
+        <h1>Miel de nuestras colmenas</h1>
+        <p class="inicio__familia">Emprendimiento familiar de Ariel Pagliero y familia</p>
+        <p class="inicio__frase">Directo de nuestras colmenas a tu mesa. Pedila por WhatsApp y coordinamos la entrega.</p>
+        <!-- El link de WhatsApp lo arma script.js (botones con la clase "js-whatsapp") -->
+        <a href="#contacto" class="boton boton--whatsapp js-whatsapp">
+          <span class="icono-wa" aria-hidden="true"></span>
+          Pedí por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== 2. ASÍ TRABAJAMOS ===================== -->
+    <section id="trabajo" class="seccion">
+      <div class="contenedor">
+        <h2>Así trabajamos</h2>
+
+        <ol class="pasos">
+          <li class="paso">
+            <span class="paso__numero">1</span>
+            <h3>Cuidamos las colmenas</h3>
+            <p>Visitamos y revisamos nuestras colmenas para que las abejas estén sanas y fuertes.</p>
+          </li>
+
+          <li class="paso">
+            <span class="paso__numero">2</span>
+            <h3>Cosechamos la miel</h3>
+            <p>Cuando la miel está lista, la cosechamos de nuestros propios cajones.</p>
+          </li>
+
+          <!-- PENDIENTE: confirmar si extraen y envasan ustedes mismos.
+               Si es así, borrá las líneas de comentario de arriba y de abajo de este bloque para que aparezca.
+          <li class="paso">
+            <span class="paso__numero">3</span>
+            <h3>Extraemos y envasamos</h3>
+            <p>Extraemos la miel y la envasamos nosotros mismos, en frascos de ½ kg.</p>
+          </li>
+          -->
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 3. PRODUCTOS ===================== -->
+    <section id="productos" class="seccion seccion--miel">
+      <div class="contenedor">
+        <h2>Productos</h2>
+        <p class="seccion__intro">Consultanos el precio por WhatsApp.</p>
+
+        <!-- Producto único. La tarjeta tiene su propio mensaje de WhatsApp (atributo data-mensaje) -->
+        <article class="producto">
+          <img src="fotos/foto-3.jpg" alt="Frascos de miel apilados" class="producto__foto" width="615" height="820" loading="lazy">
+          <div class="producto__datos">
+            <h3>Miel líquida</h3>
+            <p class="producto__tamano">Frasco de ½ kg</p>
+            <a href="#contacto" class="boton boton--verde js-whatsapp"
+               data-mensaje="¡Hola! Quería consultar el precio de la miel líquida en frasco de ½ kg.">
+              Consultar precio
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 4. DÓNDE ENTREGAMOS ===================== -->
+    <section id="entregas" class="seccion">
+      <div class="contenedor">
+        <h2>Dónde entregamos</h2>
+
+        <ul class="localidades">
+          <li>San Vicente</li>
+          <li>Rafaela</li>
+          <li>San Martín</li>
+          <li>María Juana</li>
+          <li>Angélica</li>
+        </ul>
+
+        <p class="entregas__otro">
+          ¿Sos de otro lugar cercano?
+          <a href="#contacto" class="js-whatsapp"
+             data-mensaje="¡Hola! Soy de otra localidad y quería saber si hacen entregas.">Escribinos</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 5. FOTOS ===================== -->
+    <!-- Carrusel de fotos y video. Se pasa con el dedo (o con las flechas en la computadora).
+         Todas tienen la misma altura y se muestran enteras, sin deformar.
+         Para cambiar una foto, reemplazá el archivo en la carpeta "fotos" con el mismo nombre.
+         Para cambiar el orden, mové los bloques <div class="diapo">: los puntitos se arman solos.
+         Si una foto no existe, se muestra un espacio de reserva. -->
+    <section id="fotos" class="seccion seccion--suave">
+      <div class="contenedor">
+        <h2>Fotos</h2>
+        <p class="galeria__ayuda">Deslizá para ver más →</p>
+      </div>
+
+      <div class="galeria-marco">
+        <button type="button" class="galeria__flecha galeria__flecha--izq" aria-label="Anterior">‹</button>
+
+        <div class="galeria" id="galeria" tabindex="0" aria-label="Fotos y video. Usá las flechas del teclado para pasar.">
+          <div class="diapo">
+            <img src="fotos/foto-6.jpg" alt="Una persona con traje de apicultor saluda junto a las colmenas" width="615" height="820" loading="lazy">
+          </div>
+          <div class="diapo">
+            <img src="fotos/foto-1.jpg" alt="Una persona con guantes revisa una colmena abierta" width="615" height="820" loading="lazy">
+          </div>
+          <div class="diapo">
+            <img src="fotos/foto-2.jpg" alt="Cuadros de una colmena abierta, con abejas" width="615" height="820" loading="lazy">
+          </div>
+
+          <!-- Video: no arranca solo y no se descarga hasta que lo tocan (preload="none").
+               La portada es la foto 4. La pregunta se ve sobre la portada y se esconde al reproducir. -->
+          <div class="diapo diapo--video">
+            <!-- muted: el video no tiene sonido. playsinline: en el iPhone se ve dentro de la página -->
+            <video id="video-reina" controls muted preload="none" playsinline
+                   poster="fotos/foto-4.jpg" width="848" height="478"
+                   aria-label="Video de abejas sobre el panal. ¿Encontrás a la reina?">
+              <source src="fotos/video-reina.mp4" type="video/mp4">
+              Tu navegador no puede mostrar este video.
+            </video>
+            <p class="video__pregunta" id="video-pregunta">¿Encontrás a la reina?</p>
+            <button type="button" class="video__play" id="video-play" aria-label="Reproducir video"></button>
+          </div>
+
+          <div class="diapo">
+            <img src="fotos/foto-3.jpg" alt="Frascos de miel apilados" width="615" height="820" loading="lazy">
+          </div>
+          <div class="diapo">
+            <img src="fotos/foto-8.jpg" alt="Tambores de miel en la caja de un camión" width="615" height="820" loading="lazy">
+          </div>
+        </div>
+
+        <button type="button" class="galeria__flecha galeria__flecha--der" aria-label="Siguiente">›</button>
+      </div>
+
+      <!-- Puntitos: los crea script.js, uno por cada foto o video -->
+      <div class="galeria__puntos" id="galeria-puntos"></div>
+    </section>
+
+    <!-- ===================== 6. CONTACTO ===================== -->
+    <section id="contacto" class="seccion seccion--oscura">
+      <div class="contenedor contacto">
+        <h2>Contacto</h2>
+        <p>Escribinos por WhatsApp para hacer tu pedido o consultar precios.</p>
+
+        <div class="contacto__botones">
+          <a href="#contacto" class="boton boton--whatsapp js-whatsapp">
+            <span class="icono-wa" aria-hidden="true"></span>
+            Escribinos por WhatsApp
+          </a>
+
+          <!-- Instagram (botón secundario). Mientras INSTAGRAM_USUARIO esté vacío en script.js,
+               se muestra sin link y con "Instagram: próximamente". Al completar el usuario,
+               script.js le pone el link y el texto definitivo. -->
+          <a class="boton boton--instagram js-instagram" aria-disabled="true">
+            <svg class="icono-ig" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1.2" class="icono-ig__punto"/>
+            </svg>
+            <span class="js-instagram-texto">Instagram: próximamente</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE ===================== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Establecimiento Apícola FAS</strong> · San Vicente, Santa Fe, Argentina</p>
+      <!-- Ícono chico de Instagram: funciona igual que el botón de Contacto -->
+      <a class="pie__instagram js-instagram" aria-disabled="true" aria-label="Instagram: próximamente" title="Instagram: próximamente">
+        <svg class="icono-ig" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1.2" class="icono-ig__punto"/>
+        </svg>
+      </a>
+      <p class="pie__chico">© <span id="anio"></span></p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp (siempre visible en el celular) -->
+  <a href="#contacto" class="whatsapp-flotante js-whatsapp" aria-label="Escribinos por WhatsApp">
+    <span class="icono-wa" aria-hidden="true"></span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
